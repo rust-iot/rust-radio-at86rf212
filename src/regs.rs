@@ -1,18 +1,19 @@
 //! AT86RF212 Radio Driver
 //! Register Definitions
-//! 
-// Copyright 2018 Ryan Kurte
+//!
+// Copyright 2018-2026 Ryan Kurte
 
 #![allow(non_camel_case_types)]
 
 /// Register base addresses
-pub const REG_BASE_ADDR: u8 = (0x00);
+pub const REG_BASE_ADDR: u8 = 0x00;
 /// AES base address
-pub const AES_BASE_ADDR: u8 = (0x80);
+pub const AES_BASE_ADDR: u8 = 0x80;
 
 /// AT86RF212 Register Enumeration
 
 #[derive(Copy, Clone, Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Register {
     TRX_STATUS = 0x01,   // TRX_STATUS register address
     TRX_STATE = 0x02,    // TRX_STATE register address
@@ -72,7 +73,7 @@ pub const TRX_STATUS_CCA_DONE_MASK: u8 = 0x80;
 // TRX_STATE register
 pub const TRX_STATE_TRX_CMD_MASK: u8 = 0x1F;
 pub const TRX_STATE_TRX_CMD_SHIFT: u8 = 0;
-pub const TRX_STATE_TRAC_STATUS_MASK: u8 = 0xA0;
+pub const TRX_STATE_TRAC_STATUS_MASK: u8 = 0xE0;
 pub const TRX_STATE_TRAC_STATUS_SHIFT: u8 = 5;
 
 // TRX_CTRL0
@@ -102,7 +103,7 @@ pub const TRX_CTRL1_PA_EXT_EN_MASK: u8 = 0x80;
 pub const TRX_CTRL1_PA_EXT_EN_SHIFT: u8 = 7;
 
 // TRX_CTRL2
-pub const TRX_CTRL2_OQPSK_DATA_RATE_MASK: u8 = 0x02;
+pub const TRX_CTRL2_OQPSK_DATA_RATE_MASK: u8 = 0x03;
 pub const TRX_CTRL2_OQPSK_DATA_RATE_SHIFT: u8 = 0;
 pub const TRX_CTRL2_SUB_MODE_MASK: u8 = 0x04;
 pub const TRX_CTRL2_SUB_MODE_SHIFT: u8 = 2;
@@ -117,10 +118,18 @@ pub const TRX_CTRL2_TRX_OFF_AVDD_EN_SHIFT: u8 = 6;
 pub const TRX_CTRL2_RX_SAFE_MODE_MASK: u8 = 0x80;
 pub const TRX_CTRL2_RX_SAFE_MODE_SHIFT: u8 = 7;
 
+// PHY_RSSI
+pub const PHY_RSSI_RSSI_MASK: u8 = 0x1F;
+pub const PHY_RSSI_RSSI_SHIFT: u8 = 0;
+pub const PHY_RSSI_RND_VALUE_MASK: u8 = 0x60;
+pub const PHY_RSSI_RND_VALUE_SHIFT: u8 = 5;
+pub const PHY_RSSI_RX_CRC_VALID_MASK: u8 = 0x80;
+pub const PHY_RSSI_RX_CRC_VALID_SHIFT: u8 = 7;
+
 // PHY_CC_CCA
 pub const PHY_CC_CCA_CHANNEL_MASK: u8 = 0x1F;
 pub const PHY_CC_CCA_CHANNEL_SHIFT: u8 = 0;
-pub const PHY_CC_CCA_CCA_MODE_MASK: u8 = 0x40;
+pub const PHY_CC_CCA_CCA_MODE_MASK: u8 = 0x60;
 pub const PHY_CC_CCA_CCA_MODE_SHIFT: u8 = 5;
 pub const PHY_CC_CCA_CCA_REQ_MASK: u8 = 0x80;
 pub const PHY_CC_CCA_CCA_REQ_SHIFT: u8 = 7;

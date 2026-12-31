@@ -1,0 +1,32 @@
+# RPi AT86RF212 test rig configuration (pi-at86rf212)
+#
+# The Pi must have `dtparam=spi=on` and `dtoverlay=spi0-0cs` set, so the kernel
+# does not drive the SPI0 CE0/CE1 pins. Both radios share /dev/spidev0.0 and
+# their chip selects are driven as GPIOs.
+#
+# As the bus is shared and the chip selects are driven from userspace, only one
+# process may talk to the radios at a time. Running two `at86rf212-util`
+# instances at once (one per radio) will intermittently corrupt transfers.
+#
+# Pins are sysfs GPIO numbers, which are the BCM number plus the gpiochip
+# base (512 on current Raspberry Pi OS kernels, see /sys/class/gpio/gpiochip*).
+#
+# `led0` is used for the SLP_TR pin and `ready` for the IRQ pin
+
+[radio-0]
+spi_dev = "/dev/spidev0.0"
+baud = 1000000
+mode = 0
+chip_select = 516 # BCM4
+reset = 530       # BCM18
+led0 = 539        # BCM27 (SLP_TR)
+ready = 529       # BCM17 (IRQ)
+
+[radio-1]
+spi_dev = "/dev/spidev0.0"
+baud = 1000000
+mode = 0
+chip_select = 517 # BCM5
+reset = 536       # BCM24
+led0 = 534        # BCM22 (SLP_TR)
+ready = 535       # BCM23 (IRQ)
